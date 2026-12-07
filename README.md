@@ -8,7 +8,7 @@
 
 Всички официални версии и инсталационни APK файлове се публикуват в раздела **[Releases](https://github.com/SUSCookie12/gd-lines/releases)**.
 
-* 📥 **[Свали най-новата версия (v1.0.16 APK)](https://github.com/SUSCookie12/gd-lines/releases/download/v1.0.16/gd-lines-v1.0.16-release.apk)**
+* 📥 **[Свали най-новата версия (v1.0.17 APK)](https://github.com/SUSCookie12/gd-lines/releases/download/v1.0.17/gd-lines-v1.0.17-release.apk)**
 
 ---
 
