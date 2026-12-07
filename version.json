@@ -1,9 +1,9 @@
 {
-  "version": "1.0.15",
-  "build_number": 16,
-  "release_notes": "Версия 1.0.15: Нова модерна икона на приложението с пълна поддръжка на Android Adaptive Icons; актуализирани реалистични цени в евро за всички линии; подобрения и оптимизации.",
+  "version": "1.0.16",
+  "build_number": 17,
+  "release_notes": "Версия 1.0.16: Едноредов компактен дизайн на посоката и главната картичка; потвържденията („В рейса съм“) и закъсненията важат само за днес и се нулират автоматично утре; показване само на скорошни сигнали от пътници.",
   "release_date": "2026-12-07",
-  "download_url": "https://github.com/SUSCookie12/gd-lines/releases/download/v1.0.15/gd-lines-v1.0.15-release.apk",
+  "download_url": "https://github.com/SUSCookie12/gd-lines/releases/download/v1.0.16/gd-lines-v1.0.16-release.apk",
   "is_mandatory": false,
   "min_supported_build": 1
 }
