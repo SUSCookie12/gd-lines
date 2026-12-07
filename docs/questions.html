@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>200 въпроса за защита — GD Lines (НОИТ)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f8fc;
+      --surface: #ffffff;
+      --surface-alt: #eef2ff;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --primary: #1d4ed8;
+      --primary-dark: #1e40af;
+      --primary-soft: #dbeafe;
+      --accent: #f59e0b;
+      --accent-soft: #fef3c7;
+      --success: #16a34a;
+      --success-soft: #dcfce7;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 64px;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 20px 16px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%);
+      color: #fff;
+      border-radius: 22px;
+      padding: 24px 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 10px 28px rgba(29, 78, 216, 0.18);
+    }
+
+    .badge-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    header h1 {
+      font-size: clamp(22px, 4.5vw, 30px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    header p {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .tip-card {
+      background: var(--accent-soft);
+      border: 1.5px solid #fcd34d;
+      color: #78350f;
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+
+    .tip-card strong { color: #451a03; }
+
+    .controls {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(246, 248, 252, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 10px 0 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .search-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .search-input {
+      flex: 1;
+      height: 44px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      padding: 0 14px;
+      font-size: 15px;
+      font-family: inherit;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .search-input:focus { border-color: var(--primary); }
+
+    .btn {
+      height: 44px;
+      padding: 0 14px;
+      border-radius: 12px;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .btn:hover { background: var(--primary-dark); }
+    .btn:active { transform: scale(0.98); }
+
+    .btn-ghost {
+      background: var(--surface);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+    }
+    .btn-ghost:hover { background: #f1f5f9; }
+
+    .chips {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .chips::-webkit-scrollbar { display: none; }
+
+    .chip {
+      flex-shrink: 0;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .chip.hot {
+      border-color: #fbbf24;
+      background: #fffbeb;
+      color: #92400e;
+    }
+    .chip.hot.active {
+      background: #d97706;
+      border-color: #d97706;
+      color: #fff;
+    }
+
+    .progress-bar-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 14px;
+      margin-bottom: 18px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .bar-track {
+      flex: 1;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--success);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .category-section {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+
+    .category-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 15px 18px;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .category-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .cat-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      white-space: nowrap;
+    }
+
+    .cat-tag.priority {
+      background: var(--accent-soft);
+      color: #92400e;
+    }
+
+    .q-list {
+      list-style: none;
+    }
+
+    .q-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 18px;
+      border-bottom: 1px solid #f1f5f9;
+      cursor: pointer;
+      transition: background 0.12s;
+    }
+
+    .q-item:last-child { border-bottom: none; }
+    .q-item:hover { background: #f8fafc; }
+
+    .q-item.done {
+      background: #f0fdf4;
+    }
+    .q-item.done .q-text {
+      color: #64748b;
+      text-decoration: line-through;
+    }
+
+    .q-check {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      margin-top: 1px;
+      border-radius: 6px;
+      border: 2px solid #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      color: transparent;
+      background: #fff;
+      transition: all 0.12s;
+    }
+
+    .q-item.done .q-check {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+    }
+
+    .q-num {
+      flex-shrink: 0;
+      min-width: 30px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--primary);
+      padding-top: 2px;
+    }
+
+    .q-text {
+      font-size: 15px;
+      color: var(--text);
+    }
+
+    .q-text code {
+      background: #f1f5f9;
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: #0f172a;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    /* Random question modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      background: var(--surface);
+      border-radius: 22px;
+      max-width: 520px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 24px 48px rgba(15, 23, 42, 0.25);
+    }
+
+    .modal-cat {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 10px;
+    }
+
+    .modal-q {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 22px;
+      line-height: 1.4;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 540px) {
+      .q-item { padding: 11px 14px; gap: 10px; }
+      .category-header { padding: 13px 14px; }
+      .search-row { flex-wrap: wrap; }
+      .btn { flex: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge-row">
+        <span class="badge">🚌 GD Lines</span>
+        <span class="badge">НОИТ • Защита</span>
+        <span class="badge">200 въпроса</span>
+      </div>
+      <h1>200 въпроса за защита на проекта GD Lines</h1>
+      <p>Интерактивен списък за подготовка — търси, филтрирай по категории, отмятай научените въпроси или тегли случаен въпрос.</p>
+    </header>
+
+    <div class="tip-card">
+      <strong>Съвет:</strong> Разделете си въпросите с Жасмина по роли (например техническа част / код / база данни vs. дизайн / данни / потребителски сценарии), за да знаете веднага кой поема отговора без да се прекъсвате. Най-често учителите и журито на НОИТ задават въпроси от категории <strong>1, 3, 4, 7 и 9</strong>.
+    </div>
+
+    <div class="controls">
+      <div class="search-row">
+        <input id="searchInput" class="search-input" type="search" placeholder="Търси въпрос (напр. Firebase, OCR, офлайн, цени)..." />
+        <button id="randomBtn" class="btn" type="button">🎲 Случаен</button>
+      </div>
+      <div id="chips" class="chips"></div>
+    </div>
+
+    <div class="progress-bar-wrap">
+      <span id="progressText">Готови: 0 / 200</span>
+      <div class="bar-track"><div id="barFill" class="bar-fill"></div></div>
+      <button id="resetProgress" class="chip" type="button" style="padding: 4px 10px; font-size: 12px;">Изчисти</button>
+    </div>
+
+    <main id="content"></main>
+  </div>
+
+  <div id="modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div id="modalCat" class="modal-cat"></div>
+      <div id="modalQ" class="modal-q"></div>
+      <div class="modal-actions">
+        <button id="modalMarkDone" class="btn btn-ghost" type="button">✓ Отбележи готов</button>
+        <button id="modalNext" class="btn" type="button">🎲 Следващ</button>
+        <button id="modalClose" class="btn btn-ghost" type="button">Затвори</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CATEGORIES = [
+      {
+        id: 1,
+        short: "1. Идея и проблем",
+        title: "1. Идея, проблем и обществена значимост (1–20)",
+        priority: true,
+        questions: [
+          "Как точно ви хрумна идеята за **GD Lines**?",
+          "Имаше ли конкретна ситуация от ежедневието ви, която ви накара да започнете проекта?",
+          "Кой е основният проблем, който решава приложението, и защо досега не е бил решен?",
+          "Проучихте ли дали съществуват подобни приложения за Гоце Делчев или други малки градове в България?",
+          "С какво **GD Lines** е по-добро от Google Maps, Moovit или сайта на автогарата?",
+          "Защо Google Maps не е достатъчен за региона на Гоце Делчев?",
+          "Проведохте ли анкета сред ученици или граждани, за да докажете, че има нужда от такова приложение?",
+          "Коя е най-голямата ви целева група и как установихте нейните нужди?",
+          "Как приложението помага на възрастните хора, които може да не са толкова опитни със смартфони?",
+          "Каква е реалната полза за учениците, които пътуват всеки ден от околните села?",
+          "Свързахте ли се с Автогара Гоце Делчев или с общината относно проекта?",
+          "Има ли интерес от местните превозвачи да подкрепят или използват платформата?",
+          "Защо цените в приложението са показани в евро (€)?",
+          "Как приложението може да подпомогне туризма в региона (напр. Огняново, Банско)?",
+          "Каква е икономическата или социалната стойност на проекта?",
+          "Приложението напълно безплатно ли е и планирате ли реклами или платени функции?",
+          "Как ще популяризирате приложението сред жителите на Гоце Делчев?",
+          "Колко активни потребители очаквате да използват приложението реално?",
+          "Какво отличава вашия проект от стандартно „приложение за разписания“?",
+          "Кое е нещото в проекта, с което се гордеете най-много?"
+        ]
+      },
+      {
+        id: 2,
+        short: "2. Функционалности",
+        title: "2. Функционалности и потребителски сценарии (21–40)",
+        priority: false,
+        questions: [
+          "Какви са основните екрани в приложението и как потребителят навигира между тях?",
+          "Как точно приложението изчислява кой е „следващият автобус“ (`Тръгва сега!`)?",
+          "Какво се случва, ако за днешния ден вече няма повече курсове?",
+          "Как работи бутонът „Смени посока“ и отразява ли различните часове за връщане?",
+          "Как потребителят може да филтрира автобусите само за своето село?",
+          "Как работи търсачката в екрана „Маршрутна мрежа“ — търси ли по междинни спирки?",
+          "Какво показва екранът с детайли за дадена линия?",
+          "Как приложението разграничава делнично от уикенд и празнично разписание?",
+          "Как работи функцията „Потвърди (В рейса съм)“ и защо е полезна?",
+          "Какво представлява нивото на принос на потребителя (напр. „Ниво 1: Активен пътник“)?",
+          "Как се подава сигнал за закъснение или отменен курс?",
+          "Как другите потребители разбират, че даден автобус закъснява?",
+          "Колко време остава активен един сигнал за закъснение, преди да изчезне?",
+          "Как работи функцията „Предложи промяна в час“?",
+          "Как потребителят запазва любими линии за бърз достъп?",
+          "Може ли потребителят да изтрие или редактира вече подаден от него сигнал?",
+          "Как работят известията за автобуси и може ли потребителят да избира за кои събития да получава нотификации?",
+          "Какво се случва, ако потребителят откаже разрешение за известия при първо стартиране?",
+          "Може ли приложението да се използва без регистрация или входът е задължителен?",
+          "Има ли директен начин потребителят да се обади на автогарата от приложението?"
+        ]
+      },
+      {
+        id: 3,
+        short: "3. Flutter & Код",
+        title: "3. Архитектура, Flutter и програмиране (41–60)",
+        priority: true,
+        questions: [
+          "Защо избрахте **Flutter** и **Dart** вместо Kotlin/Java, React Native или уеб приложение?",
+          "Какви са предимствата и недостатъците на Flutter спрямо нативната Android разработка?",
+          "Как е организирана файловата структура на проекта (`models`, `screens`, `services`, `widgets`, `theme`)?",
+          "Какъв подход за управление на състоянието (*state management*) използвате в приложението?",
+          "Защо избрахте `ListenableBuilder` / `ChangeNotifier` вместо Bloc, Riverpod или Provider?",
+          "Как се избягват излишни прерисувания (*rebuilds*) на екраните?",
+          "Как са моделирани данните за маршрутите, спирките и курсовете в Dart класовете?",
+          "Как преобразувате JSON/Firestore документи в Dart обекти (`fromJson` / `toJson`)?",
+          "Какви външни библиотеки (пакети в `pubspec.yaml`) използвате и защо?",
+          "Коя част от кода беше най-трудна за имплементиране?",
+          "Как се справяте с асинхронните заявки (`async`/`await`, `Future`, `Stream`)?",
+          "Какво се случва, ако възникне грешка при инициализация на Firebase при стартиране?",
+          "Как сте реализирали началния екран за зареждане (`StartupLoadingScreen`)?",
+          "Как се обработват часовите зони и форматирането на дата и час (`intl`)?",
+          "Как работи навигацията между главните табове и вложените екрани?",
+          "Как се гарантира, че приложението няма да забие (*crash*) при липсващо поле в базата данни?",
+          "Писахте ли автоматизирани тестове (unit или widget тестове) в папка `test/`?",
+          "Каква е разликата между `debug` и `release` билд на Android APK?",
+          "Използвахте ли `dart analyze` или линтери за качество на кода?",
+          "Ако трябваше да пренапишете част от архитектурата днес, какво бихте подобрили?"
+        ]
+      },
+      {
+        id: 4,
+        short: "4. Firebase & БД",
+        title: "4. База данни, Firebase и облачна синхронизация (61–80)",
+        priority: true,
+        questions: [
+          "Защо избрахте **Firebase Cloud Firestore** вместо релационна база данни (MySQL / PostgreSQL)?",
+          "Каква е разликата между SQL и NoSQL бази данни и защо NoSQL пасва на този проект?",
+          "Как са структурирани колекциите и документите във вашия Firestore?",
+          "Как точно вкарахте първоначалните данни за 22-те линии във Firestore (`seed_firestore.py`)?",
+          "Как се синхронизират промените в разписанията в реално време към всички телефони?",
+          "Колко четения/записи (reads/writes) генерира един потребител на ден и ще се поберете ли в безплатния план (*Spark plan*) на Firebase?",
+          "Как оптимизирахте заявките към Firestore, за да не се харчи излишен трафик и квота?",
+          "Как се предотвратява дублиране на маршрути или сигнали в базата данни?",
+          "Какво става, ако двама потребители подадат сигнал за един и същ автобус по едно и също време?",
+          "Къде се съхраняват потребителските профили и предпочитания?",
+          "Как работи системата за автоматични актуализации чрез GitHub Pages и `version.json`?",
+          "Защо не публикувахте приложението директно в Google Play Store?",
+          "Как приложението проверява дали има нова версия и как уведомява потребителя?",
+          "Какво се случва, ако `version.json` не може да бъде достъпен (няма интернет)?",
+          "Как се поддържат старите версии на приложението, ако промените структурата на базата данни?",
+          "Има ли администраторски панел за одобряване на предложени промени в разписанията?",
+          "Как се архивират или изчистват старите сигнали от минали дни?",
+          "Може ли Firestore да се замени лесно с друг бекенд в бъдеще (напр. собствен REST API)?",
+          "Какво е поведението на приложението при бавна мобилна връзка (3G / Edge)?",
+          "Колко време отнема първоначалната синхронизация на всички 22 линии?"
+        ]
+      },
+      {
+        id: 5,
+        short: "5. Сигурност",
+        title: "5. Сигурност, автентикация и поверителност (81–100)",
+        priority: false,
+        questions: [
+          "Какви методи за вход поддържа приложението (имейл/парола, Google Sign-In)?",
+          "Как се съхраняват паролите на потребителите — имате ли вие достъп до тях?",
+          "Какво представляват **Firestore Security Rules** (`firestore.rules`) и защо са критично важни?",
+          "Може ли обикновен потребител да изтрие или промени официалните разписания в базата данни?",
+          "Как защитавате системата от спам — например някой да подаде 100 фалшиви сигнала за закъснение?",
+          "Как проверявате достоверността на сигналите от потребители (има ли модерация или гласуване)?",
+          "Какви лични данни събира приложението и спазва ли изискванията на **GDPR**?",
+          "Може ли потребителят да изтрие своя профил и данни?",
+          "Какво се случва, ако някой декомпилира APK файла — изложени ли са тайни ключове?",
+          "Безопасно ли е Firebase конфигурационният файл (`firebase_options.dart`) да бъде в кода на приложението?",
+          "Как се валидират входните данни (имейл, парола, текст на сигнал), за да няма невалидни записи?",
+          "Как работи функцията „Забравена парола?“?",
+          "Как се криптира комуникацията между телефона и сървърите на Firebase?",
+          "Какво става, ако потребителят се опита да подаде сигнал без да е влязъл в профила си?",
+          "Имате ли различни роли на потребителите (напр. обикновен пътник vs. администратор)?",
+          "Как предотвратявате качването на неподходящи или зловредни изображения?",
+          "Защо приложението иска разрешение за камера, галерия и известия?",
+          "Работи ли приложението коректно, ако потребителят откаже всички разрешения?",
+          "Как подписвате release APK файла (`key.properties` / keystore) и защо е важно това?",
+          "Как ще реагирате, ако откриете уязвимост в сигурността след пускане на приложението?"
+        ]
+      },
+      {
+        id: 6,
+        short: "6. Карти & OCR",
+        title: "6. Карти, геолокация и OCR разпознаване (101–120)",
+        priority: false,
+        questions: [
+          "Защо избрахте **OpenStreetMap (`flutter_map`)** вместо Google Maps SDK?",
+          "Какви са предимствата и ограниченията на OpenStreetMap за региона на Гоце Делчев?",
+          "Как са зададени координатите на спирките и трасетата на линиите (`latlong2`)?",
+          "Как се изчертава маршрутът между спирките на картата (права линия или по реалните пътища)?",
+          "Как работи превключването между нормална и сателитна карта?",
+          "Как работи режимът на цял екран за картата (`RouteFullscreenMapScreen`)?",
+          "Може ли картата да показва текущото местоположение на потребителя?",
+          "Какво се случва с картата, когато телефонът е офлайн — кешират ли се плочките (*tiles*)?",
+          "Как точно работи OCR сканирането на хартиени разписания чрез **Google ML Kit**?",
+          "Разпознава ли Google ML Kit добре **български текст на кирилица** или разпознава основно цифрите и часовете?",
+          "Обработката на снимката с ML Kit на самото устройство ли става или се праща в облака?",
+          "Какви са предимствата на *on-device* ML обработката (скорост, поверителност, офлайн)?",
+          "Как извличате часовете (напр. `07:15`, `13:00`) от разпознатия суров текст (използвате ли регулярни изрази / RegEx)?",
+          "Какво се случва, ако снимката на табелата е размазана, тъмна или снимана под ъгъл?",
+          "Проверява ли потребителят разпознатите данни преди да ги изпрати, или се записват директно?",
+          "Колко време отнема разпознаването на едно хартиено разписание?",
+          "Тествахте ли OCR скенера върху реални снимки от Автогара Гоце Делчев?",
+          "Как се изчисляват разстоянието в километри и времетраенето на маршрута (напр. `25 км • 33 мин`)?",
+          "Как бихте добавили реално GPS проследяване на автобусите в бъдеще?",
+          "Защо избрахте безплатни отворени карти вместо платен API ключ?"
+        ]
+      },
+      {
+        id: 7,
+        short: "7. Офлайн & Скорост",
+        title: "7. Офлайн режим, производителност и ресурси (121–140)",
+        priority: true,
+        questions: [
+          "Как точно работи офлайн режимът — къде и в какъв формат се пазят данните на телефона?",
+          "Защо използвахте `SharedPreferences` (или локален кеш) вместо локална SQLite база данни?",
+          "Кои точно функции работят без интернет и кои изискват връзка?",
+          "Как потребителят разбира, че в момента разглежда кеширани офлайн данни (`Офлайн готов`)?",
+          "Как се обновява локалният кеш, когато телефонът отново се свърже с интернет?",
+          "Какво става, ако потребителят запази любима линия, но няма интернет — ще я види ли при следващо отваряне?",
+          "Колко памет (RAM и дисково пространство) заема приложението на телефона?",
+          "Колко е голям инсталационният APK файл и защо?",
+          "Как оптимизирахте скоростта на стартиране на приложението?",
+          "Има ли накъсване при скролиране на списъка с 22 линии или при отваряне на картата?",
+          "Как се отразява приложението на батерията на телефона?",
+          "Работи ли приложението на по-стари Android телефони (коя е минималната поддържана Android версия / `minSdk`)?",
+          "Какво се случва, ако телефонът има много малък или много голям екран (адаптивност / responsive layout)?",
+          "Тествахте ли приложението на реални физически телефони, освен на емулатор?",
+          "Как се справя приложението при завъртане на екрана или при увеличен системен шрифт?",
+          "Какво става, ако интернетът прекъсне по средата на изпращане на сигнал?",
+          "Как работят локалните известия (`flutter_local_notifications`) — работят ли и без интернет?",
+          "Изчиства ли се кешът, ако потребителят натисне бутон за ръчно синхронизиране?",
+          "Как се държи приложението, ако се затвори напълно и се отвори отново?",
+          "Измервали ли сте реално времето за зареждане на екраните?"
+        ]
+      },
+      {
+        id: 8,
+        short: "8. Дизайн & UX",
+        title: "8. Дизайн, UI/UX и достъпност (141–160)",
+        priority: false,
+        questions: [
+          "Каква е философията зад визуалния дизайн на **GD Lines**?",
+          "Защо избрахте светъл режим с висок контраст като основен стил?",
+          "Какво представляват тактилните 3D бутони и защо добавихте вибрация (*haptics*)?",
+          "Защо направихте цели **6 цветови теми** (*Места Бор*, *Lime Soda*, *Ultraviolet*, *Solar Flare*, *Glacier*, *Cobalt Rose*)?",
+          "Как се запазва избраната от потребителя тема след рестартиране на приложението?",
+          "Как се постига плавното превключване между темите в кода (`ThemeExtension` / `AppThemeTokens`)?",
+          "Защо избрахте плаваща стъклена долна навигация (*floating glass dock*) вместо стандартна Android лента?",
+          "Как гарантирахте, че текстът се чете лесно на пряка слънчева светлина на автобусна спирка?",
+          "Колко клика са нужни на потребителя, за да види кога тръгва следващият му автобус?",
+          "Как приложихте принципите на добрия UX, за да не е претрупан екранът?",
+          "Защо избрахте шрифта в приложението и как се държи той с българската кирилица?",
+          "Какви цветови сигнали използвате за различните статуси (по разписание, закъснение, отменен курс)?",
+          "Помислихте ли за хора с нарушения в цветното зрение (далтонизъм) — разчитате ли само на цвят или и на икони/текст?",
+          "Как се адаптира интерфейсът, когато списъкът със запазени линии е празен (*empty state*)?",
+          "Използвахте ли Figma или друг инструмент за прототипиране преди да пишете кода?",
+          "Получихте ли обратна връзка от съученици за дизайна и какво променихте след нея?",
+          "Какви анимации има в приложението и пречат ли те на бързината при ежедневна употреба?",
+          "Може ли потребителят да изключи вибрацията (*haptics*), ако не му харесва?",
+          "Защо избрахте оранжево и зелено за официалната визия на презентацията?",
+          "Как поддържате визуална консистентност между всички екрани на приложението?"
+        ]
+      },
+      {
+        id: 9,
+        short: "9. Данни & Екип",
+        title: "9. Достоверност на данните, екипна работа и процес (НОИТ) (161–180)",
+        priority: true,
+        questions: [
+          "Откъде точно взехте разписанията, спирките и цените на всички 22 линии?",
+          "Как проверихте, че данните в приложението са 100% актуални и верни?",
+          "Как ще се поддържат разписанията актуални след 6 месеца или 1 година, когато превозвачите сменят часовете?",
+          "Как си разделихте работата между двамата — какво точно направи Димитър и какво направи Жасмина?",
+          "Колко време ви отне цялата разработка — от идеята до готовата версия?",
+          "Как организирахте екипната си работа (Git / GitHub, задачи, комуникация)?",
+          "Имахте ли конфликти при сливане на код (*merge conflicts*) или разминавания в идеите и как ги решихте?",
+          "Кой беше най-големият технически проблем (бъг), с който се сблъскахте, и как го отстранихте?",
+          "Колко версии/итерации премина приложението, докато стигне до сегашния вид?",
+          "Какви нови умения и технологии научихте специално заради този проект?",
+          "Използвахте ли изкуствен интелект по време на разработката и как гарантирате, че разбирате целия код?",
+          "Можете ли да отворите кода и да ни обясните как работи конкретен файл (напр. `transit_service.dart` или `app_theme.dart`)?",
+          "Какво бихте направили по различен начин, ако започвахте проекта отначало?",
+          "Имате ли документация на проекта, съобразена с изискванията на НОИТ?",
+          "Как тествахте приложението преди защитата — имахте ли тест-план?",
+          "Кои грешки открихте при реалното тестване, които не се виждаха на емулатор?",
+          "Как гарантирате, че по време на демонстрацията на живо всичко ще сработи безпроблемно?",
+          "Какво е най-ценното, което научихте от работата в екип?",
+          "Как бихте защитили проекта си, ако журито каже: „Това е просто списък с часове“?",
+          "Готово ли е приложението да се инсталира и ползва от реални пътници още днес?"
+        ]
+      },
+      {
+        id: 10,
+        short: "10. Бъдеще",
+        title: "10. Бъдещо развитие, мащабиране и визия (181–200)",
+        priority: false,
+        questions: [
+          "Как планирате да разширите **GD Lines** към други градове и цялата страна?",
+          "Какви промени в базата данни са нужни, за да поддържате множество градове, а не само Гоце Делчев?",
+          "Как ще внедрите многоезичност (английски и други езици) във Flutter (`l10n` / `.arb` файлове)?",
+          "Ще се превеждат ли само менютата, или и имената на спирките и градовете за чуждестранните туристи?",
+          "Как ще работи бъдещата опция за оценяване на приложението и преживяването?",
+          "Как ще използвате събраните оценки, за да подобрите качеството на услугата или да дадете обратна връзка на превозвачите?",
+          "Какво е нужно, за да пуснете **iOS версия** на приложението (Apple Developer акаунт, macOS/Xcode)?",
+          "Ще споделя ли iOS версията същата кодова база във Flutter и какви специфични настройки ще изисква?",
+          "Каква роля ще има бъдещият **уеб портал** — за пътници без приложение или и за администратори/автогари?",
+          "Възможно ли е в бъдеще да добавите GPS проследяване на автобусите в реално време и какво оборудване изисква това?",
+          "Може ли приложението да се интегрира с официалния стандарт **GTFS** (General Transit Feed Specification)?",
+          "Помислихте ли за интеграция на дигитални билети или абонаментни карти?",
+          "Как ще финансирате сървърните разходи, ако приложението стане национално и има десетки хиляди потребители?",
+          "Как ще управлявате актуалността на данните в 20 или 50 града едновременно?",
+          "Бихте ли отворили кода като *open-source* проект или бихте го развили като стартъп/партньорство с общини?",
+          "Какви нови функции биха поискали самите шофьори и диспечери на автогарите?",
+          "Планирате ли тъмен режим (*Dark Mode*) в бъдеще?",
+          "Може ли да се добави интелигентно планиране на маршрути с прекачване (от едно село до друго през Гоце Делчев)?",
+          "Къде виждате **GD Lines** след 1–2 години?",
+          "Ако имахте неограничен бюджет и време, коя е първата голяма функция, която бихте добавили?"
+        ]
+      }
+    ];
+
+    const STORAGE_KEY = 'gd_lines_noit_200_done_v1';
+    let doneSet = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'));
+    let activeFilter = 'all'; // 'all' | 'priority' | 'todo' | categoryId
+    let searchQuery = '';
+    let currentRandom = null;
+
+    function formatMd(str) {
+      return str
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/`([^`]+)`/g, '<code>$1</code>')
+        .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+        .replace(/\*([^*]+)\*/g, '<em>$1</em>');
+    }
+
+    function saveDone() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([...doneSet]));
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const count = doneSet.size;
+      document.getElementById('progressText').textContent = `Готови: ${count} / 200`;
+      document.getElementById('barFill').style.width = `${(count / 200) * 100}%`;
+    }
+
+    function renderChips() {
+      const chipsEl = document.getElementById('chips');
+      const items = [
+        { id: 'all', label: 'Всички (200)', cls: '' },
+        { id: 'priority', label: '🔥 Най-чести (1,3,4,7,9)', cls: 'hot' },
+        { id: 'todo', label: 'Неотметнати', cls: '' },
+        ...CATEGORIES.map(c => ({ id: String(c.id), label: c.short, cls: '' }))
+      ];
+      chipsEl.innerHTML = items.map(it =>
+        `<button class="chip ${it.cls} ${activeFilter === it.id ? 'active' : ''}" data-filter="${it.id}" type="button">${it.label}</button>`
+      ).join('');
+
+      chipsEl.querySelectorAll('.chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeFilter = btn.dataset.filter;
+          renderChips();
+          renderList();
+        });
+      });
+    }
+
+    function getFlatFiltered() {
+      const q = searchQuery.trim().toLowerCase();
+      const result = [];
+      let num = 0;
+      for (const cat of CATEGORIES) {
+        const catItems = [];
+        for (const text of cat.questions) {
+          num++;
+          if (activeFilter === 'priority' && !cat.priority) continue;
+          if (activeFilter === 'todo' && doneSet.has(num)) continue;
+          if (!['all', 'priority', 'todo'].includes(activeFilter) && String(cat.id) !== activeFilter) continue;
+          if (q && !text.toLowerCase().includes(q) && !String(num).includes(q)) continue;
+          catItems.push({ num, text, cat });
+        }
+        if (catItems.length) result.push({ cat, items: catItems });
+      }
+      return result;
+    }
+
+    function renderList() {
+      const contentEl = document.getElementById('content');
+      const groups = getFlatFiltered();
+
+      if (!groups.length) {
+        contentEl.innerHTML = `<div class="empty-state">Няма намерени въпроси по този филтър.</div>`;
+        return;
+      }
+
+      contentEl.innerHTML = groups.map(({ cat, items }) => `
+        <section class="category-section">
+          <div class="category-header">
+            <h2 class="category-title">${cat.title}</h2>
+            <span class="cat-tag ${cat.priority ? 'priority' : ''}">${cat.priority ? '★ Често задавани' : items.length + ' въпроса'}</span>
+          </div>
+          <ul class="q-list">
+            ${items.map(({ num, text }) => {
+              const isDone = doneSet.has(num);
+              return `
+                <li class="q-item ${isDone ? 'done' : ''}" data-num="${num}">
+                  <span class="q-check">✓</span>
+                  <span class="q-num">${num}.</span>
+                  <span class="q-text">${formatMd(text)}</span>
+                </li>
+              `;
+            }).join('')}
+          </ul>
+        </section>
+      `).join('');
+
+      contentEl.querySelectorAll('.q-item').forEach(li => {
+        li.addEventListener('click', () => {
+          const n = Number(li.dataset.num);
+          if (doneSet.has(n)) doneSet.delete(n);
+          else doneSet.add(n);
+          saveDone();
+          li.classList.toggle('done', doneSet.has(n));
+          if (activeFilter === 'todo') renderList();
+        });
+      });
+    }
+
+    function pickRandom() {
+      const groups = getFlatFiltered();
+      const pool = groups.flatMap(g => g.items);
+      if (!pool.length) return;
+      currentRandom = pool[Math.floor(Math.random() * pool.length)];
+      document.getElementById('modalCat').textContent = currentRandom.cat.title;
+      document.getElementById('modalQ').innerHTML = `${currentRandom.num}. ${formatMd(currentRandom.text)}`;
+      document.getElementById('modalMarkDone').textContent = doneSet.has(currentRandom.num) ? '✓ Вече е готов' : '✓ Отбележи готов';
+      document.getElementById('modal').classList.add('open');
+    }
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderList();
+    });
+
+    document.getElementById('randomBtn').addEventListener('click', pickRandom);
+    document.getElementById('modalNext').addEventListener('click', pickRandom);
+    document.getElementById('modalClose').addEventListener('click', () => {
+      document.getElementById('modal').classList.remove('open');
+    });
+    document.getElementById('modal').addEventListener('click', (e) => {
+      if (e.target.id === 'modal') document.getElementById('modal').classList.remove('open');
+    });
+    document.getElementById('modalMarkDone').addEventListener('click', () => {
+      if (!currentRandom) return;
+      doneSet.add(currentRandom.num);
+      saveDone();
+      renderList();
+      pickRandom();
+    });
+
+    document.getElementById('resetProgress').addEventListener('click', () => {
+      if (doneSet.size === 0) return;
+      if (confirm('Да изчистя ли всички отметнати въпроси?')) {
+        doneSet.clear();
+        saveDone();
+        renderList();
+      }
+    });
+
+    updateProgress();
+    renderChips();
+    renderList();
+  </script>
+</body>
+</html>
