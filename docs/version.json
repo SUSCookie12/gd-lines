@@ -1,9 +1,9 @@
 {
-  "version": "1.0.17",
-  "build_number": 18,
-  "release_notes": "Версия 1.0.17: Поправена търсачка в „Маршрутна мрежа“ (вече търси във всички 22 линии независимо от филтъра на началния екран) и обновени популярни търсения.",
-  "release_date": "2026-12-07",
-  "download_url": "https://github.com/SUSCookie12/gd-lines/releases/download/v1.0.17/gd-lines-v1.0.17-release.apk",
+  "version": "1.0.18",
+  "build_number": 19,
+  "release_notes": "Версия 1.0.18: Добавен избор на произволно време за закъснение (в минути) с +/- бутони и директно въвеждане във всички прозорци за подаване на сигнал.",
+  "release_date": "2026-12-08",
+  "download_url": "https://github.com/SUSCookie12/gd-lines/releases/download/v1.0.18/gd-lines-v1.0.18-release.apk",
   "is_mandatory": false,
   "min_supported_build": 1
 }
